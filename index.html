@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadline Countdown</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #e6edf3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            border: 1px solid #30363d;
+            padding: 3rem;
+            border-radius: 8px;
+            background: #161b22;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        h1 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8b949e;
+            margin-bottom: 2rem;
+        }
+        #countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .time-block {
+            min-width: 80px;
+        }
+        .number {
+            display: block;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+        .label {
+            font-size: 0.8rem;
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Target: June 30, 23:59:59</h1>
+    <div id="countdown">
+        <div class="time-block">
+            <span class="number" id="days">00</span>
+            <span class="label">DAYS</span>
+        </div>
+        <div class="time-block">
+            <span class="number" id="hours">00</span>
+            <span class="label">HOURS</span>
+        </div>
+        <div class="time-block">
+            <span class="number" id="minutes">00</span>
+            <span class="label">MINS</span>
+        </div>
+        <div class="time-block">
+            <span class="number" id="seconds">00</span>
+            <span class="label">SECS</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateCountdown() {
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        // Target is June 30th at the end of the day
+        const target = new Date(currentYear, 5, 30, 23, 59, 59);
+
+        // If June 30th has already passed this year, target next year
+        if (now > target) {
+            target.setFullYear(currentYear + 1);
+        }
+
+        const diff = target - now;
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / 1000 / 60) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('days').innerText = d.toString().padStart(2, '0');
+        document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+        document.getElementById('minutes').innerText = m.toString().padStart(2, '0');
+        document.getElementById('seconds').innerText = s.toString().padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+
+</body>
+</html>
