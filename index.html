@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deadline Countdown</title>
+    <title>David's Return Countdown</title>
     <style>
         body {
             background-color: #0d1117;
@@ -24,11 +24,17 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.5);
         }
         h1 {
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            color: #58a6ff;
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            font-size: 1rem;
             color: #8b949e;
             margin-bottom: 2rem;
+            font-weight: normal;
         }
         #countdown {
             display: flex;
@@ -42,7 +48,7 @@
             display: block;
             font-size: 3rem;
             font-weight: bold;
-            color: #58a6ff;
+            color: #e6edf3;
         }
         .label {
             font-size: 0.8rem;
@@ -53,7 +59,8 @@
 <body>
 
 <div class="container">
-    <h1>Target: June 30, 23:59:59</h1>
+    <h1>David's Return</h1>
+    <h2>Deadline: June 30, 2026</h2>
     <div id="countdown">
         <div class="time-block">
             <span class="number" id="days">00</span>
@@ -77,16 +84,15 @@
 <script>
     function updateCountdown() {
         const now = new Date();
-        const currentYear = now.getFullYear();
-        // Target is June 30th at the end of the day
-        const target = new Date(currentYear, 5, 30, 23, 59, 59);
-
-        // If June 30th has already passed this year, target next year
-        if (now > target) {
-            target.setFullYear(currentYear + 1);
-        }
+        // Fixed target for 2026 based on current year
+        const target = new Date(2026, 5, 30, 23, 59, 59);
 
         const diff = target - now;
+
+        if (diff <= 0) {
+            document.querySelector('.container').innerHTML = "<h1>David has returned.</h1>";
+            return;
+        }
 
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));
         const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
